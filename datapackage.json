@@ -119,7 +119,7 @@
     {
       "name": "seasons",
       "title": "US gas stocks fill every summer and drain every winter; the low point ranged from 824 billion cubic feet (2014) to 2,468 (2016)",
-      "description": "Working gas in underground storage, Lower 48 states, billion cubic feet, by time of year, one line per year 2010-2026 (EIA). 2026 in red.",
+      "description": "Working gas in underground storage, Lower 48 states, billion cubic feet, by time of year, one line per year 2010-2026 (EIA). 2026 in black.",
       "resources": [
         "storage"
       ],
