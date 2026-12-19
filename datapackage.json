@@ -1,7 +1,7 @@
 {
   "name": "us-natural-gas-storage",
   "title": "US natural gas in underground storage, weekly",
-  "description": "How much natural gas is held in underground storage in the Lower 48 US states, by region, every week since 2010, from the EIA's Weekly Natural Gas Storage Report. Stocks fill from April to October and drain over winter; they ranged from 824 billion cubic feet in March 2014 to 4,047 in November 2016, and stood at 3,756 on 11 December 2026.",
+  "description": "US natural gas stocks fill from April to October and drain over winter; the low point has ranged from 824 billion cubic feet in March 2014 to 2,468 in 2016, the high from there to 4,047 in November 2016, and stocks stood at 3,756 on 11 December 2026. Working gas in underground storage in the Lower 48 states, by region, every week since 2010, from the EIA's Weekly Natural Gas Storage Report.",
   "keywords": [
     "natural gas storage",
     "eia weekly storage report",
@@ -184,8 +184,8 @@
                 "Earlier years (2010-2025)"
               ],
               "range": [
-                "#b91c1c",
-                "#9ca3af"
+                "#111827",
+                "#8b929d"
               ]
             }
           },
