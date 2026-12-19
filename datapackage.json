@@ -1,0 +1,211 @@
+{
+  "name": "us-natural-gas-storage",
+  "title": "US natural gas in underground storage, weekly",
+  "description": "How much natural gas is held in underground storage in the Lower 48 US states, by region, every week since 2010, from the EIA's Weekly Natural Gas Storage Report. Stocks fill from April to October and drain over winter; they ranged from 824 billion cubic feet in March 2014 to 4,047 in November 2016, and stood at 3,756 on 11 December 2026.",
+  "keywords": [
+    "natural gas storage",
+    "eia weekly storage report",
+    "working gas",
+    "natural gas inventories",
+    "energy",
+    "lower 48"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US Energy Information Administration.",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration, Weekly Natural Gas Storage Report (history file ngshistory.xls)",
+      "path": "https://ir.eia.gov/ngs/ngs.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 16,
+    "gate": {
+      "resources": {
+        "storage": {
+          "minRows": 880,
+          "key": [
+            "week_ending"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/us-natural-gas-storage.csv",
+      "name": "storage",
+      "title": "Working gas in underground storage, Lower 48 states, by region, weekly since 2010",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_ending"
+        ],
+        "fields": [
+          {
+            "name": "week_ending",
+            "type": "date",
+            "description": "Last day (Friday) of the report week."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "'EIA-912 survey' (from 19 June 2015) or 'derived estimate' (EIA's reallocation of earlier data to the five regions)."
+          },
+          {
+            "name": "east_bcf",
+            "type": "integer",
+            "description": "East region, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "midwest_bcf",
+            "type": "integer",
+            "description": "Midwest region, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "mountain_bcf",
+            "type": "integer",
+            "description": "Mountain region, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "pacific_bcf",
+            "type": "integer",
+            "description": "Pacific region, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "south_central_bcf",
+            "type": "integer",
+            "description": "South Central region, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "south_central_salt_bcf",
+            "type": "integer",
+            "description": "South Central region, salt caverns, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "south_central_nonsalt_bcf",
+            "type": "integer",
+            "description": "South Central region, other (non-salt) facilities, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          },
+          {
+            "name": "total_bcf",
+            "type": "integer",
+            "description": "Total, Lower 48 states, billion cubic feet (Bcf).",
+            "unit": "Bcf"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "seasons",
+      "title": "US gas stocks fill every summer and drain every winter; the low point ranged from 824 billion cubic feet (2014) to 2,468 (2016)",
+      "description": "Working gas in underground storage, Lower 48 states, billion cubic feet, by time of year, one line per year 2010-2026 (EIA). 2026 in red.",
+      "resources": [
+        "storage"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.total_bcf)",
+            "as": "bcf"
+          },
+          {
+            "calculate": "toDate(datum.week_ending)",
+            "as": "d"
+          },
+          {
+            "calculate": "utcyear(datum.d)",
+            "as": "yr"
+          },
+          {
+            "calculate": "utc(2000, utcmonth(datum.d), utcdate(datum.d))",
+            "as": "day"
+          },
+          {
+            "calculate": "datum.yr == 2026 ? '2026' : 'Earlier years (2010-2025)'",
+            "as": "grp"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "day",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%b"
+            }
+          },
+          "y": {
+            "field": "bcf",
+            "type": "quantitative",
+            "title": "Working gas in storage (billion cubic feet)"
+          },
+          "detail": {
+            "field": "yr",
+            "type": "nominal"
+          },
+          "color": {
+            "field": "grp",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "2026",
+                "Earlier years (2010-2025)"
+              ],
+              "range": [
+                "#b91c1c",
+                "#9ca3af"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "week_ending",
+              "title": "Week ending"
+            },
+            {
+              "field": "bcf",
+              "title": "Bcf",
+              "format": ","
+            }
+          ],
+          "order": {
+            "field": "yr",
+            "type": "quantitative"
+          }
+        }
+      }
+    }
+  ]
+}
